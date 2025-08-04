@@ -30,9 +30,7 @@ export default function SignIn() {
           signIn("password", formData)
             .catch((error: Error) => {
               console.error(error);
-              if (
-                error.message?.includes("Invalid password")
-              ) {
+              if ( error.message?.includes("Invalid password") ) {
                  setError("Invalid password - it has to be at least 8 characters long.");
               } else {
                 setError(flow === "signIn"
