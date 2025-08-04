@@ -27,24 +27,21 @@ export default function SignIn() {
 
           console.log("About to call signIn with flow:", flow);
 
-          try {
-            const result = await signIn("password", formData);
-              router.push("/");
-          } catch (error) {
-            let errorMessage = (error as Error).message as string;
-
-            if (errorMessage.includes("Invalid password")) {
-              setError("Invalid password. It must be at least 8 characters long, with at least one number, one uppercase letter and one lowercase letter.");
-            } else if (errorMessage.includes("InvalidSecret")) {
-              setError("Please check your credentials and try again.");
-            } else if (errorMessage.includes("InvalidAccountId")) {
-              setError("Invalid email. Maybe you want to sign up?");
-            } else {
-              setError(errorMessage);
-            }
-          } finally {
+          signIn("password", formData)
+            .catch((error: Error) => {
+              console.error(error);
+              if (
+                error.message?.includes("Invalid password")
+              ) {
+                 setError("Invalid password - it has to be at least 8 characters long.");
+              } else {
+                setError(flow === "signIn"
+                    ? "Could not sign in, did you mean to sign up?"
+                    : "Could not sign up, did you mean to sign in?");
+              }
             setSubmitting(false);
-          }
+          });
+          router.push("/");
         }}
       >
         <input
